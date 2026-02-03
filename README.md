@@ -17,7 +17,7 @@ Fontes → BD_INTERNO → Classificação → CRM_INTERNO
 - **CRM_TELEFONIA_INTERNO** (SQL Server) → `ETL_ScoreTelefoneBase.py` (Score/Contato/Discado em Telefone)
 - CSV Qualify → `ETL_Qualify.py` (Qualify em Telefone)
 - **BD_INTERNO** (SQL Server) → `ETL_AjusteScore.py` (ScoreFinal em Telefone)
-- **BD_INTERNO** → **CRM_INTERNO** (UI) → `AjustesTelefonesCobranca.py` (aplica status por classificação)
+- **BD_INTERNO** → **CRM_INTERNO** (UI) → `RPA_CRM.py` (aplica status por classificação)
 - Orquestração → `Orquestrador.py` (executa na ordem)
 
 ## Scripts
@@ -53,7 +53,7 @@ Fontes → BD_INTERNO → Classificação → CRM_INTERNO
   - bônus Qualify: `Q=20`, demais 0
   - aplica `CEILING` e limita a 100
 
-### 6) AjustesTelefonesCobranca.py
+### 6) RPA_CRM.py
 - Automação Selenium (Edge) para abrir o **CRM_INTERNO** e atualizar status de telefones a partir de consulta no **BD_INTERNO**.
 - Classificação aplicada (a partir de ScoreFinal e flags):
   - `HOT`: ScoreFinal >= 80 **ou** Qualify = 'Q'
@@ -71,7 +71,7 @@ Executa automaticamente, em sequência:
 4. `ETL_Qualify.py`
 5. `ETL_AjusteScore.py`
 6. (qualquer outro `ETL_*.py` que existir na pasta e não esteja na lista)
-7. `AjustesTelefonesCobranca.py` (sempre por último)
+7. `RPA_CRM.py` (sempre por último)
 
 ## Como executar
 
@@ -87,7 +87,7 @@ python ETL_RCS.py
 python ETL_ScoreTelefoneBase.py
 python ETL_Qualify.py
 python ETL_AjusteScore.py
-python AjustesTelefonesCobranca.py
+python RPA_CRM.py
 ```
 
 ## Requisitos
