@@ -13,7 +13,7 @@ Este repositório reúne scripts Python que:
 Fontes → BD_INTERNO → Classificação → CRM_INTERNO
 
 - **BD_CRM_INTERNO** (MySQL/MariaDB) → `ETL_BASE.py` (Pessoa, Telefone, PessoaTelefone, Score/Contato de Pessoa)
-- CSV RCS → `ALIMENTACAO_RCS.py` (Rcs e RcsStatus em Telefone)
+- CSV RCS → `ETL_RCS.py` (Rcs e RcsStatus em Telefone)
 - **CRM_TELEFONIA_INTERNO** (SQL Server) → `ETL_ScoreTelefoneBase.py` (Score/Contato/Discado em Telefone)
 - CSV Qualify → `ETL_Qualify.py` (Qualify em Telefone)
 - **BD_INTERNO** (SQL Server) → `ETL_AjusteScore.py` (ScoreFinal em Telefone)
@@ -28,7 +28,7 @@ Fontes → BD_INTERNO → Classificação → CRM_INTERNO
 - Importa/atualiza: **Pessoa**, **Telefone**, **PessoaTelefone**.
 - Atualiza **Score** e **Contato** na Pessoa com base em acionamentos (últimos 6 meses), ponderando CPC/ALÔ recente vs antigo.
 
-### 2) ALIMENTACAO_RCS.py
+### 2) ETL_RCS.py
 - Origem: CSV (RCS).
 - Atualiza **dbo.Telefone**:
   - `Rcs = 1`
@@ -66,7 +66,7 @@ Fontes → BD_INTERNO → Classificação → CRM_INTERNO
 ### 7) Orquestrador.py
 Executa automaticamente, em sequência:
 1. `ETL_BASE.py`
-2. `ALIMENTACAO_RCS.py`
+2. `ETL_RCS.py`
 3. `ETL_ScoreTelefoneBase.py`
 4. `ETL_Qualify.py`
 5. `ETL_AjusteScore.py`
@@ -83,7 +83,7 @@ python Orquestrador.py
 ### Execução manual (por etapa)
 ```bash
 python ETL_BASE.py
-python ALIMENTACAO_RCS.py
+python ETL_RCS.py
 python ETL_ScoreTelefoneBase.py
 python ETL_Qualify.py
 python ETL_AjusteScore.py
